@@ -1,0 +1,25 @@
+plugins { id 'com.android.application' version '8.7.3' }
+android {
+    namespace 'eg.cairo.tilawa'
+    compileSdk 35
+    if (rootProject.file('debug.jks').exists()) {
+        signingConfigs.debug.storeFile = rootProject.file('debug.jks')
+    }
+    defaultConfig {
+        applicationId 'eg.cairo.tilawa'
+        minSdk 26
+        targetSdk 35
+        versionCode 4
+        versionName '4.0'
+    }
+}
+
+dependencies {
+    androidTestCompileOnly files("${android.sdkDirectory}/platforms/android-35/optional/android.test.base.jar",
+                                 "${android.sdkDirectory}/platforms/android-35/optional/android.test.runner.jar")
+}
+
+// Network integration checks are only for an isolated test emulator.
+if (project.hasProperty("liveChecks")) {
+    android.sourceSets.androidTest.java.srcDir("../tests/live")
+}
